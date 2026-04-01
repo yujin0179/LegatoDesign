@@ -13,11 +13,10 @@ const base = import.meta.env.BASE_URL;
 			<span class="mobile-title">LEGATO<br/>DESIGN</span>
 		</h1>
 		<a
-			href="#what-we-do"
+			href={`${base}collections/product`}
 			class="hero-button"
-			id="what-we-do-btn"
 		>
-			What We Do
+			포트폴리오 보기
 		</a>
 	</div>
 </div>
@@ -112,15 +111,14 @@ const base = import.meta.env.BASE_URL;
 	.hero-button {
 		display: inline-block;
 		padding: 0.75rem 1.5rem;
-		border: 2px solid black;
-		border-radius: 0.375rem;
+		border: 3px solid #65000C;
+		border-radius: 0.5rem;
 		font-size: 0.875rem;
-		font-weight: 500;
-		color: black;
+		font-weight: 600;
+		color: #65000C;
 		background-color: transparent;
 		transition: all 0.3s ease;
 		transform: scale(1);
-		animation: pulse-border 2s ease-in-out infinite;
 		text-decoration: none;
 		width: auto;
 	}
@@ -135,7 +133,7 @@ const base = import.meta.env.BASE_URL;
 	/* Only apply hover on desktop */
 	@media (hover: hover) and (pointer: fine) {
 		.hero-button:hover {
-			background-color: black;
+			background-color: #65000C;
 			color: white;
 			transform: scale(1.05);
 		}
@@ -153,44 +151,8 @@ const base = import.meta.env.BASE_URL;
 	}
 
 	.hero-button:focus-visible {
-		outline: 2px solid black;
+		outline: 2px solid #65000C;
 		outline-offset: 2px;
-	}
-
-	@keyframes pulse-border {
-		0% {
-			box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
-		}
-		50% {
-			box-shadow: 0 0 12px 4px rgba(0, 0, 0, 0.4);
-		}
-		100% {
-			box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
-		}
 	}
 </style>
 
-<script>
-	// Smooth scroll for What We Do button only
-	const whatWeDoBtn = document.getElementById('what-we-do-btn');
-	if (whatWeDoBtn) {
-		whatWeDoBtn.addEventListener('click', (e) => {
-			e.preventDefault();
-
-			// Remove focus/active state immediately on mobile
-			(e.currentTarget as HTMLElement).blur();
-
-			const target = document.querySelector('#what-we-do');
-			if (target) {
-				target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-			}
-		});
-
-		// Also handle touchend to ensure active state is removed on mobile
-		whatWeDoBtn.addEventListener('touchend', (e) => {
-			setTimeout(() => {
-				(e.currentTarget as HTMLElement).blur();
-			}, 100);
-		});
-	}
-</script>

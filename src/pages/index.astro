@@ -1,18 +1,11 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import LandingHero from '../components/LandingHero-1.astro';
-import FeaturedGallery from '../components/FeaturedGallery.astro';
 ---
 
 <MainLayout>
 	<section class="hero-section relative items-center flex overflow-hidden">
 		<LandingHero />
-	</section>
-
-	<section id="what-we-do" class="featured-section pt-32 pb-20">
-		<div class="container mx-auto px-3 sm:px-4 lg:px-6">
-			<FeaturedGallery />
-		</div>
 	</section>
 </MainLayout>
 
@@ -39,12 +32,6 @@ import FeaturedGallery from '../components/FeaturedGallery.astro';
 		display: flex;
 		align-items: center;
 		overflow: hidden;
-	}
-
-	.featured-section {
-		background-color: white;
-		position: relative;
-		z-index: 10;
 	}
 
 	/* Fallback for browsers without dvh support */

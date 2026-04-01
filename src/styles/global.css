@@ -13,20 +13,27 @@
 		--card-foreground: 240 10% 3.9%;
 		--popover: 0 0% 100%;
 		--popover-foreground: 240 10% 3.9%;
-		--primary: 240 5.9% 10%;
+		--primary: 0 98% 20%;
 		--primary-foreground: 0 0% 98%;
-		--secondary: 240 4.8% 95.9%;
-		--secondary-foreground: 240 5.9% 10%;
-		--muted: 240 4.8% 95.9%;
+		--secondary: 27 88% 93%;
+		--secondary-foreground: 0 98% 20%;
+		--muted: 25 30% 85%;
 		--muted-foreground: 240 3.8% 46.1%;
-		--accent: 240 4.8% 95.9%;
-		--accent-foreground: 240 5.9% 10%;
+		--accent: 25 30% 85%;
+		--accent-foreground: 0 98% 20%;
 		--destructive: 0 84.2% 60.2%;
 		--destructive-foreground: 0 0% 98%;
-		--border: 240 5.9% 90%;
-		--input: 240 5.9% 90%;
-		--ring: 240 10% 3.9%;
+		--border: 25 30% 85%;
+		--input: 25 30% 85%;
+		--ring: 0 98% 20%;
 		--radius: 0.5rem;
+
+		/* Custom Legato Design colors */
+		--legato-white: #FFFFFF;
+		--legato-cream: #FFF7EC;
+		--legato-beige: #E0CFC3;
+		--legato-burgundy: #65000C;
+		--legato-dark-burgundy: #390007;
 	}
 
 	body {
