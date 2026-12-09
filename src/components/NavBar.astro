@@ -43,13 +43,14 @@ const menuItems = [
 			}
 		</div>
 
-		<!-- Price Button (Desktop) -->
+		<!-- Price Button (Desktop) - disabled, keep code for later re-enable
 		<a
 			href={`${base}pricing`}
 			class="hidden md:block font-bold px-6 py-2 rounded-full transition-all duration-300 pricing-button"
 		>
 			가격안내
 		</a>
+		-->
 
 		<!-- Mobile Menu Button -->
 		<button @click="isOpen = !isOpen" class="md:hidden text-gray-800 focus:outline-none">
@@ -80,6 +81,7 @@ const menuItems = [
 					</a>
 				))
 			}
+			<!-- Price Button (Mobile) - disabled, keep code for later re-enable
 			<a
 				href={`${base}pricing`}
 				class="text-lg font-bold px-6 py-3 rounded-full text-center transition-all duration-300 pricing-button-mobile"
@@ -87,6 +89,7 @@ const menuItems = [
 			>
 				가격안내
 			</a>
+			-->
 		</div>
 	</div>
 </nav>

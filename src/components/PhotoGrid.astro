@@ -11,6 +11,15 @@ interface Props {
 
 const { images, columns = 4 } = Astro.props;
 
+// Breakpoints for responsive srcset - avoids shipping full-resolution
+// images into small grid cells
+const RESPONSIVE_WIDTHS = [320, 480, 640, 960, 1280, 1600, 1920];
+
+function responsiveWidths(originalWidth: number): number[] {
+	const widths = RESPONSIVE_WIDTHS.filter((w) => w <= originalWidth);
+	return widths.length > 0 ? widths : [originalWidth];
+}
+
 // Generate tiny placeholder images
 const placeholders = await Promise.all(
 	images.map(image =>
@@ -72,8 +81,13 @@ const optimizedImages = await Promise.all(
 				class="photo-item glightbox absolute transition-transform hover:scale-[1.02] hover:z-10"
 				data-gallery="gallery1"
 				data-type="image"
+				data-width={image.src.width}
+				data-height={image.src.height}
 			>
-				<div class="progressive-image-container">
+				<div
+					class="progressive-image-container"
+					style={`aspect-ratio: ${image.src.width} / ${image.src.height}`}
+				>
 					<!-- Tiny blurred placeholder -->
 					<img
 						src={placeholders[index].src}
@@ -88,6 +102,8 @@ const optimizedImages = await Promise.all(
 						format="webp"
 						width={image.src.width}
 						height={image.src.height}
+						widths={responsiveWidths(image.src.width)}
+						sizes="(max-width: 639px) 100vw, (max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
 						loading="lazy"
 						decoding="async"
 						class="progressive-image w-full h-full object-cover rounded-sm shadow-sm hover:shadow-lg transition-shadow"

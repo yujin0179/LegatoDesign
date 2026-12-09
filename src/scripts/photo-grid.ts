@@ -30,10 +30,12 @@ export async function setupGallery() {
 	// Setup column toggle buttons BEFORE applying layout (to set userMobileColumnPreference)
 	setupColumnToggle(container, imageLinks, maxColumns);
 
-	// Wait for all images to load
-	await waitForImagesToLoad(container);
-
-	// Apply masonry layout (will use userMobileColumnPreference set above)
+	// Apply masonry layout immediately using the known image dimensions
+	// (data-width/data-height) instead of waiting for every image to
+	// actually finish downloading. Waiting on the network here was
+	// defeating native lazy-loading: every tile sat at 0 height until
+	// all images loaded, so the browser treated them all as "in view"
+	// and fetched the whole gallery at once.
 	applyMasonryLayout(container, imageLinks, maxColumns);
 
 	// Initialize GLightbox with preload settings
@@ -126,14 +128,17 @@ function applyMasonryLayout(container: HTMLElement, imageLinks: HTMLElement[], m
 	const columnHeights = new Array(columnCount).fill(0);
 
 	imageLinks.forEach((el, index) => {
-		const img = el.querySelector('img') as HTMLImageElement;
-		if (!img) return;
+		// Dimensions are known at build time (data-width/data-height), so
+		// layout doesn't need to wait for the actual image bytes to arrive.
+		const width = parseFloat(el.dataset.width || '0');
+		const height = parseFloat(el.dataset.height || '0');
+		if (!width || !height) return;
 
 		// Place images left to right, then down (maintains gallery.yaml order)
 		const columnIndex = index % columnCount;
 
 		// Calculate image height based on aspect ratio
-		const aspectRatio = img.naturalHeight / img.naturalWidth;
+		const aspectRatio = height / width;
 		const imageHeight = columnWidth * aspectRatio;
 
 		// Position the element
@@ -152,24 +157,6 @@ function applyMasonryLayout(container: HTMLElement, imageLinks: HTMLElement[], m
 	container.style.height = `${Math.max(...columnHeights)}px`;
 }
 
-async function waitForImagesToLoad(container: HTMLElement) {
-	const imageElements = Array.from(container.querySelectorAll('img')) as HTMLImageElement[];
-
-	await Promise.all(
-		imageElements.map(
-			(img) =>
-				new Promise((resolve) => {
-					if (img.complete) {
-						resolve(null);
-					} else {
-						img.onload = () => resolve(null);
-						img.onerror = () => resolve(null);
-					}
-				}),
-		),
-	);
-	return imageElements;
-}
 // Run setupGallery once the page is loaded
 if (typeof window !== 'undefined') {
 	const debouncedSetup = debounce(setupGallery, 250);
