@@ -69,6 +69,27 @@ images:
         - product
     exif:
       shutterSpeed: .nan
+  - path: product/DenoizVitaC.jpg
+    meta:
+      title: Denoiz Vita C
+      description: Product design
+      collections:
+        - product
+    exif: {}
+  - path: product/DenoizNight.jpg
+    meta:
+      title: Denoiz Night
+      description: Product design
+      collections:
+        - product
+    exif: {}
+  - path: product/perfume2.jpg
+    meta:
+      title: Perfume
+      description: Product design
+      collections:
+        - product
+    exif: {}
   - path: product/lipstick2.jpg
     meta:
       title: Lipstick 2
@@ -85,9 +106,16 @@ images:
         - product
     exif:
       shutterSpeed: .nan
-  - path: product/perfume2.jpg
+  - path: product/Bubby2.jpg
     meta:
-      title: Perfume
+      title: Bubby 2
+      description: Product design
+      collections:
+        - product
+    exif: {}
+  - path: product/Bubby1.jpg
+    meta:
+      title: Bubby 1
       description: Product design
       collections:
         - product
@@ -108,6 +136,41 @@ images:
       collections:
         - product
     exif: {}
+  - path: product/Saruru1.jpg
+    meta:
+      title: Saruru 1
+      description: Product design
+      collections:
+        - product
+    exif: {}
+  - path: product/Saruru2.jpg
+    meta:
+      title: Saruru 2
+      description: Product design
+      collections:
+        - product
+    exif: {}
+  - path: product/Saruru3.jpg
+    meta:
+      title: Saruru 3
+      description: Product design
+      collections:
+        - product
+    exif: {}
+  - path: product/Solist3.jpg
+    meta:
+      title: Solist 3
+      description: Product design
+      collections:
+        - product
+    exif: {}
+  - path: product/Solist2.jpg
+    meta:
+      title: Solist 2
+      description: Product design
+      collections:
+        - product
+    exif: {}
   - path: product/orzo1.jpg
     meta:
       title: Orzo1
@@ -123,6 +186,27 @@ images:
         - product
     exif:
       shutterSpeed: .nan
+  - path: product/BiorgaMist.jpg
+    meta:
+      title: Biorga Mist
+      description: Product design
+      collections:
+        - product
+    exif: {}
+  - path: product/Alice1.jpg
+    meta:
+      title: Alice 1
+      description: Product design
+      collections:
+        - product
+    exif: {}
+  - path: product/Alice2.jpg
+    meta:
+      title: Alice 2
+      description: Product design
+      collections:
+        - product
+    exif: {}
   - path: product/glassSkin.jpg
     meta:
       title: Glassskin
@@ -177,7 +261,7 @@ images:
     exif: {}
   - path: product/solist1.jpg
     meta:
-      title: Cream Tube 2
+      title: Solist 1
       description: Product design
       collections:
         - product
@@ -215,6 +299,34 @@ images:
         - product
     exif:
       shutterSpeed: .nan
+  - path: product/VerdeLab1.jpg
+    meta:
+      title: Verde Lab 1
+      description: Product design
+      collections:
+        - product
+    exif: {}
+  - path: product/Tigma3.jpg
+    meta:
+      title: Tigma 3
+      description: Product design
+      collections:
+        - product
+    exif: {}
+  - path: product/Tigma2.jpg
+    meta:
+      title: Tigma 2
+      description: Product design
+      collections:
+        - product
+    exif: {}
+  - path: product/TIgma1.jpg
+    meta:
+      title: Tigma 1
+      description: Product design
+      collections:
+        - product
+    exif: {}
   - path: product/shampoo.jpg
     meta:
       title: Shampoo
